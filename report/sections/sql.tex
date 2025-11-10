@@ -1,0 +1,42 @@
+\subsection{Triggers}
+After implementing the tables into MySQL, I added triggers to calculate certain data values. 
+
+\subsubsection{Update Global Sales}
+The dataset provides regional sales for North America, Europe, Japan, other regions, and global sales, which totals the region amounts. To keep the global sales accurate, I did not insert the provided global values, and instead used triggers that will update the global sales any time a regional sale entry is added or updated.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/calculate_global_sales_insert.sql}
+
+This allows the data to be more dynamic and accurate. There are also triggers to update the global game sales on updates. Equivalent triggers were also added for the \textit{Global\_Game\_Consoles} table.
+
+\subsubsection{Date Validation}
+Another trigger is a date checker for game releases. The dataset only tracks the release years instead of full dates, which stored as INT data types. Any time a new game is inserted into the database, a trigger will verify that the date is valid before inserting the game. If the date is invalid, it will return an
+error to the user
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/validate_year_insert.sql}
+
+There is also a trigger that accounts for row updates. That way, if a user attempts to change the date after the insert, it will still be valid.
+
+\subsection{Views}
+Because the normalizing the datasets required breaking them down into lots of small tables, views became essential for complex queries. 
+
+\subsubsection{Game Sales Overview}
+One of the main views takes the various tables and joins them into a single table that allows for comparison.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/game_sales_overview.sql}
+
+The view selects lots of relevant tables, making it easy to identify the game, the console it was
+released on, the release year, and all sales data related to that list. It does so by joining the \textit{Games} table,
+\textit{Game\_Release} table, \textit{Consoles} table, and \textit{Global\_Game\_Sales} table. From there, it left joins multiple
+instances of the \textit{Regional\_Games\_Sales} table to account for sales data across multiple regions. The left
+join guarantees that all game releases will be displayed, even if it’s missing sales data. The view is
+ordered by the sales (highest to lowest), then the game’s name.
+This view provides a lot of information, which made it useful throughout the project and provided
+lots of insights on sales data.
+
+\subsubsection{Genre Sales By Console}
+Another useful view provided game sales data specifically by genre and console.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/genre_sales_by_console.sql}
+
+This view sums up the sales of all games on a given console, then groups the sums by genre. Each row provides the genre, console, and total number of sales that genre had on that console. This makes it easy to view see how certain genres performed on a given console, which was helpful throughout the data
+exploration part of the project.

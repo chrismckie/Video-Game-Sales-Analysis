@@ -1,0 +1,58 @@
+
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{minted}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{courier} % Ensures Courier-like monospaced font
+\usepackage{setspace}
+\usepackage{changepage}
+\usepackage{graphicx}
+\usepackage{float}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+
+\title{Video Game Sales Analysis}
+\author{Chris McKie}
+\date{CSCI 226: Advanced Database Systems}
+
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\input{sections/introduction.tex}
+
+\section{Dataset Selection}
+\input{sections/dataset_selection.tex}
+
+\section{Database Design}
+\input{sections/database_design_and_quality.tex}
+
+\section{Database Implementation}
+\input{sections/database_implementation.tex}
+
+\section{Schema \& Table Structure}
+\input{sections/schema_and_table_structure.tex}
+
+\section{SQL}
+\input{sections/sql.tex}
+
+\section{Data Exploration \& Insights}
+\input{sections/data_exploration_and_insights.tex}
+
+\section{Conclusion}
+\input{sections/conclusion.tex}
+
+\newpage
+\section*{References}
+\input{sections/references.tex}
+
+\end{document}

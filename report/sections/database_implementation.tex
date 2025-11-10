@@ -1,0 +1,17 @@
+The following ER diagram is based on the normalized relations of the datasets.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{images/er_diagram.pdf}
+    \caption{Entity-Relationship (ER) Diagram for Video Game Sales Database}
+    \label{fig:er-diagram}
+\end{figure}
+
+The \textit{game} and \textit{console} entities are both based on the game and console relations, and have a many-to-many relationship with each other, because games can be released on multiple consoles, and consoles can have many games. The associative entity “Released On” represents this many-to-many
+relationship.
+
+The sales information from both the consoles and game releases were split up into \textit{Regional Sales} and \textit{Global Sales} for both datasets to allow the database to be more flexible. Tracking regional sales separately rather than containing individual columns could allow the addition of more regions in the future if the gaming industry develops in more regions. In addition, it will allow for more interesting queries with the ability to aggregate sales by region. There is a tradeoff of making the database more complicated, requiring more complex queries, but separating out the console and games data from its sales data should make for a more dynamic database.
+
+Separating out sales data from the game and console data creates more relationships in the diagram. \textit{Game Regional Sales} has a one-to-many relationship with \textit{Game Releases}, because there is only one instance of a game release per console, but the game can be released across multiple regions. This creates a weak-entity set where \textit{Game Regional Sales} is dependent on the \textit{game\_id} and \textit{console\_id} from \textit{Game Releases} as well as the region name from \textit{Game Regional Sales}. There is also a one-to-one relationship between \textit{Game Releases} and \textit{Game Global Sales}, because each game release can only have one global sale record and ranking.
+
+The console sales data has a similar relationship pattern as the game sales data. \textit{Console Regional Sales} becomes a weak entity set with a one-to-many relationship with \textit{Consoles}, and \textit{Console Global Sales} has a one-to-one relationship with \textit{Consoles}.

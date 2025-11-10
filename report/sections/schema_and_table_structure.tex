@@ -1,0 +1,23 @@
+\subsection{Schema}
+The following schema is modeled after the ER diagram of the dataset, and will be used to implement the database into SQL:
+
+\input{schemas/er\_schema.tex}
+
+The primary keys for \textit{Games} and \textit{Consoles} are \textit{game\_id} and \textit{console\_id} respectively. The primary key for \textit{Game\_Releases} is made up of the foreign keys \textit{game\_id} and \textit{console\_id} which will reference the primary keys of \textit{Games} and \textit{Consoles} respectively.
+
+\textit{Global\_Game\_Sales} also uses the foreign keys \textit{game\_id} and \textit{console\_id} as the primary key. \textit{Regional\_Game\_Sales} will use the composite of foreign keys \textit{game\_id} and \textit{console\_id} as well as the
+region attribute to make up the primary key.
+
+\textit{Global\_Console\_Sales} and \textit{Regional\_Console\_Sales} will follow a similar pattern.
+
+\textit{Global\_Console\_Sales} will use the foreign key \textit{console\_id} as its primary key, and \textit{Regional\_Console\_Sales} will combine the foreign key \textit{console\_id} with its region attribute to create a primary key.
+
+\subsection{Table Structure}
+This Schema will translate into the following SQL CREATE Statements:
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/create_tables.sql}
+
+Because most of the tables rely on foreign keys, I had to think about how to handle updates and deletes constraints. For the most part, this database is about analyzing historical sales data rather than only storing current data. For that reason, I set game releases to be restricted, as a game release is a historical
+record and shouldn’t be removed. I did set the data to cascade on updates. Game sales can grow over time, and the database should reflect the most accurate sales numbers. This general rule of restricting deletes and cascading updates is implemented throughout the tables.
+
+Several indexes were added for faster searching. I wanted to do a lot of queries based on regional sales, so I added indexes on regions and the combination of regions with game and console ID numbers. While indexes can slow down performance on inserts and updates, it shouldn’t be a problem since the main use analyzing historical data.

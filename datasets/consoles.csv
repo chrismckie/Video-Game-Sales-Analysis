@@ -1,0 +1,85 @@
+console_id,rank,console_name,developer,generation,na_sales,eu_sales,jp_sales,other_sales,global_sales
+PS2,1,PlayStation 2,Sony,6,53.65,55.28,23.18,26.59,158.70
+DS,2,Nintendo DS,Nintendo,7,57.92,51.84,32.99,11.28,154.02
+NS,3,Nintendo Switch,Nintendo,9,50.48,36.93,34.30,22.37,144.08
+GB,4,Game Boy,Nintendo,4,43.18,40.05,32.47,2.99,118.69
+PS4,5,PlayStation 4,Sony,8,38.12,45.86,9.68,23.53,117.19
+PS,6,PlayStation,Sony,5,40.78,31.09,21.59,9.04,102.49
+Wii,7,Nintendo Wii,Nintendo,7,45.51,33.12,12.77,10.23,101.63
+PS3,8,PlayStation 3,Sony,7,29.60,30.87,10.47,16.47,87.40
+X360,9,Xbox 360,Microsoft,7,46.14,25.08,1.66,12.85,85.73
+PSP,10,PlayStation Portable,Sony,7,21.62,25.31,20.02,15.57,82.52
+GBA,11,Game Boy Advance,Nintendo,6,40.39,21.31,16.96,2.85,81.51
+3DS,12,Nintendo 3DS,Nintendo,8,25.47,20.45,24.67,5.35,75.94
+PS5,13,PlayStation 5,Sony,9,23.83,21.29,6.12,11.94,63.18
+NES,14,Nintendo Entertainment System,Nintendo,3,33.49,8.30,19.35,0.77,61.91
+XOne,15,Xbox One,Microsoft,8,32.97,14.86,0.12,10.02,57.96
+SNES,16,Super Nintendo Entertainment System,Nintendo,4,22.88,8.15,17.17,0.90,49.10
+GEN,17,Sega Genesis,Sega,4,18.50,8.39,3.58,3.59,34.06
+N64,18,Nintendo 64,Nintendo,5,20.11,6.35,5.54,0.93,32.93
+XS,19,Xbox Series X/S,Microsoft,9,16.76,8.09,0.64,4.80,30.29
+2600,20,Atari 2600,Atari,2,23.54,3.35,2.36,0.75,30.00
+XB,21,Xbox,Microsoft,6,15.77,7.17,0.47,1.24,24.65
+GC,22,GameCube,Nintendo,6,12.55,4.44,4.04,0.71,21.74
+MS,23,Sega Master System,Sega,3,2.00,6.95,2.52,9.37,20.84
+PSV,24,PlayStation Vita,Sony,8,2.70,3.94,5.73,3.44,15.82
+WiiU,25,Nintendo Wii U,Nintendo,8,6.15,3.27,3.33,0.82,13.56
+GG,26,GameGear,Sega,4,5.40,3.23,1.78,0.21,10.62
+TG16,27,TurboGrafx-16,NEC,4,0.75,N/A,7.76,N/A,10.00
+SAT,28,Sega Saturn,Sega,5,1.83,1.10,5.80,0.53,9.26
+DC,29,Dreamcast,Sega,6,3.90,1.91,2.25,1.07,9.13
+Int,30,Intellivision,Mattel,2,N/A,N/A,N/A,N/A,5.00
+Beena,31,Sega Advanced Pico Beena,Sega,4,N/A,N/A,N/A,N/A,4.10
+7800,32,Atari 7800,Atari,3,3.77,N/A,N/A,N/A,3.77
+WS,33,WonderSwan,Bandai,6,N/A,N/A,3.50,N/A,3.50
+Pico,34,Sega Pico,Sega,4,N/A,N/A,N/A,N/A,3.40
+NGage,35,N-Gage,Nokia,6,N/A,N/A,N/A,N/A,3.00
+SCD,36,Sega CD,Sega,4,N/A,N/A,0.40,N/A,2.24
+NGP,37,Neo Geo Pocket,SNK,5,N/A,N/A,0.55,N/A,2.00
+Odys2,38,Magnavox Odyssey 2,Magnavox,2,N/A,N/A,N/A,N/A,2.00
+3DO,39,3DO Interactive Multiplayer,3DO Company,5,N/A,N/A,N/A,N/A,2.00
+CV,40,ColecoVision,Coleco,2,N/A,N/A,N/A,N/A,2.00
+SG,41,Sega SG,Sega,3,N/A,N/A,1.92,N/A,1.92
+TE,42,TurboExpress,NEC,4,N/A,N/A,N/A,N/A,1.50
+NG,43,Neo Geo,SNK,4,N/A,N/A,1.00,N/A,1.06
+Lynx,44,Atari Lynx,Atari,4,N/A,N/A,N/A,N/A,1.00
+5200,45,Atari 5200,Atari,2,1.00,N/A,N/A,N/A,1.00
+CDi,46,CD-i,Philips,4,0.40,N/A,N/A,N/A,1.00
+CT,47,Coleco Telstar,Coleco,1,1.00,N/A,N/A,N/A,1.00
+Ding,48,Dingoo,Dingoo Digital Company,7,N/A,N/A,N/A,1.00,1.00
+GN,49,Genesis Nomad,Sega,5,1.00,N/A,N/A,N/A,1.00
+S32X,50,Sega 32X,Sega,5,N/A,N/A,N/A,N/A,0.80
+VB,51,Virtual Boy,Nintendo,5,N/A,N/A,0.14,N/A,0.77
+NGCD,52,Neo Geo CD,SNK,4,N/A,N/A,N/A,N/A,0.57
+Cyb,53,Cybiko,Cybiko Inc.,6,N/A,N/A,N/A,N/A,0.50
+CaVi,54,Cassette Vision,Epoch Co.,2,N/A,N/A,0.40,N/A,0.40
+PCFX,55,PC-FX,NEC,5,N/A,N/A,0.40,N/A,0.40
+FCF,56,Fairchild Channel F,Fairchild Camera,2,N/A,N/A,N/A,N/A,0.35
+Odys,57,Magnavox Odyssey,Magnavox,1,N/A,N/A,N/A,N/A,0.35
+Ga,58,Game.com,Tiger Electronics,5,N/A,N/A,N/A,N/A,0.30
+SCaVi,59,Super Cassette Vision,Epoch Co.,3,N/A,N/A,0.30,N/A,0.30
+AJ,60,Atari Jaguar,Atari,5,N/A,N/A,N/A,N/A,0.25
+Ouya,61,Ouya,Ouya,8,N/A,N/A,N/A,N/A,0.20
+TZ,62,Tapwave Zodiac,Tapwave,6,N/A,N/A,N/A,N/A,0.20
+NGPC,63,Neo Geo Pocket Color,SNK,6,N/A,0.10,0.03,N/A,0.13
+TT,64,Tomy Tutor,Tomy,3,N/A,N/A,0.12,N/A,0.12
+CD32,65,Amiga CD32,Commodore,5,N/A,0.10,N/A,N/A,0.10
+SGrafx,66,SuperGrafx,NEC,4,N/A,N/A,0.08,N/A,0.08
+GW,67,Game Wave,ZAPiT Games,7,0.07,N/A,N/A,N/A,0.07
+RCA,68,RCA Studio II,RCA,2,0.06,N/A,N/A,N/A,0.06
+GP2X,69,GP2X,GamePark Holdings,7,N/A,N/A,N/A,0.06,0.06
+MP1000,70,APF-MP1000,APF Electronics,2,0.05,N/A,N/A,N/A,0.05
+FMTM,71,FM Towns Marty,Fujitsu,5,N/A,N/A,0.05,N/A,0.05
+PD,72,Playdate,Panic Inc.,9,N/A,N/A,N/A,N/A,0.05
+AP,73,Apple Pippin,Apple,5,N/A,N/A,N/A,N/A,0.04
+GP32,74,GamePark 32,Game Park,6,N/A,N/A,N/A,N/A,0.03
+GX4000,75,Amstrad GX4000,Amstrad,3,N/A,0.02,N/A,N/A,0.02
+C64GS,76,Commodore 64 Games System,Commodore,3,N/A,0.02,N/A,N/A,0.02
+GIZ,77,Gizmondo,Gizmondo,7,N/A,N/A,N/A,N/A,0.02
+VIS,78,Tandy Video Information System,Tandy Corporation,4,0.01,N/A,N/A,N/A,0.01
+HS,79,HyperScan,Mattel,7,N/A,N/A,N/A,N/A,0.01
+AV,80,Adventure Vision,Enter Industries,2,0.01,N/A,N/A,N/A,0.01
+PVS,81,Palmtex Portable Videogame System,Palmtex,2,0.01,N/A,N/A,N/A,0.01
+Pa,82,Pandora,Pandora Platinum,9,N/A,N/A,N/A,N/A,0.01
+IQue,83,IQue Player,Nintendo,5,N/A,N/A,N/A,0.01,0.01
+PC,,PC,Microsoft,,,,,,

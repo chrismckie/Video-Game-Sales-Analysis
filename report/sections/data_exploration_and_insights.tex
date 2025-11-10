@@ -1,0 +1,125 @@
+\subsection{Game Sales Performance}
+
+\subsubsection{Game Sales by Franchise}
+One of the ways I used the \textit{Game\_Sales\_Overview} view was to analyze sales performances of games across multiple consoles. A simple example looks at \textit{Grand Theft Auto V}, a game that released across multiple consoles over the span of several years.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/queries/gta_sales_by_console.sql}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/gta_sales_by_console.png}
+    \caption{\textit{Grand Theft Auto V} sales by console}
+    \label{fig:er-diagram}
+\end{figure}
+
+This same idea can be used to make more interesting queries that compare multiple games across multiple consoles. \textit{Call of Duty} is one of the most popular gaming franchises in North America, and most games are released on multiple consoles. I was interested in finding any sales trends based on each game’s release console. I created a query that returns every game in the \textit{Call of Duty} franchise along with the console that the game sold best on, and included the sales data and release year.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/queries/cod_sales.sql}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/cod_sales.png}
+    \caption{Best selling console for every game in the \textit{Call of Duty} franchise}
+    \label{fig:er-diagram}
+\end{figure}
+
+These results show that \textit{Call of Duty} tends to sell best on Xbox consoles, with a few exceptions. The most recent release (in the dataset) was a 2015 game that performed better on PlayStation, but more recent data could help verify whether this was an outlier or a shift in customer trends.
+
+I also found it interesting that \textit{Call of Duty} seems to consistently perform poorly on Nintendo consoles. There are a few in these results, but each of those games were released exclusively on Nintendo. They are also among the worst selling games in the franchise, implying that its developer Activision is
+unlikely to prioritize development on Nintendo consoles moving forward.
+
+\subsubsection{Game Sales by Genre Over Time}
+I was interested in using this dataset to explore any differences in game sales and consumer preferences, both over time and across different regions. I looked at game sales across North America and
+Japan between the years 1995 and 2015, and selected 5 popular video game genres to compare: adventure games, fighting games, role-playing games, shooter games, and sports games. My goal was to see if there are any differences, trends, or implications I can take away from the data.
+
+The first query looks at the number of games released in each of those genres. There is no sales data in this query, but it may imply which genres were in most in demand each year. The resulting table was large, so I compiled the data into a graph.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/queries/game_releases_1995_to_2015_by_genre.sql}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/game_releases_1995_to_2015_by_genre.png}
+    \caption{Game Releases from 1995 to 2015 by genre}
+    \label{fig:er-diagram}
+\end{figure}
+
+While the data shows all genres growing over time in releases, sports and adventure grew the most. These trends had me wondering if this would correlate to an increase in sales due to popularity, or a decline, possibly from market oversaturation. A decline in sales during this time could explain the lower release numbers after 2011, as developers had less confidence that the games would sell.
+
+\subsubsection{Genre Popularity by Region}
+The next query I ran was to find the sales data of the same genres. These sales were separated between North American and Japan, grouped by year. There were some major differences in the sales, implying different preferences between the North American gaming audience and Japanese one.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/na_vs_jp_sales_by_genre.png}
+    \caption{North America games sales by genre (left) compared to Japan game sales by genre (right)}
+    \label{fig:er-diagram}
+\end{figure}
+
+This sales data suggests that sports video games were the most popular genre in North America for a long time, although shooter games have recently surpassed sports in sales. The large drop in sports sales coincides with both the rise of shooting games and the decrease in sports games from the previous graph.
+
+The Japan sales are much different. While sports games are very successful, role-playing games are by far the most popular popular ones in Japan. Role-playing sales have generally trended upwards through the 20 year period, and even on weaker years, they are consistently the most popular. In contrast, role-playing games has grown in popularity in North America, but are nowhere near what they are in Japan.
+
+\subsection{Game Console Performance}
+\subsubsection{Game Sales by Console Generation}
+Another interesting way to analyze game sales is by console generation. Console generations are time periods of about 5 years where a developer will release a single game console to compete against others in the same generation. Each generation provides technological upgrades, allowing for more powerful and complex games. Looking at sales across generations can give insights on gaming trends over longer periods of time, as well as popularity trends among console manufacturers. 
+
+I took the same five genres from before and compared sales based on console generation, rather than year, to see if there was anything new to learn. The data starts with the 3rd generation, which began in the early 1980’s, up to the 8th generation, which went from 2012 to 2017. It should be noted that the game sales dataset is only complete through 2015, so 8th generation sales data may not be fully accurate.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/na_vs_jp_sales_by_console.png}
+    \caption{Comparison of North American sales (left) and Japan sales (right) by genre and generation}
+    \label{fig:er-diagram}
+\end{figure}
+
+The sales trends generally match the yearly sales. While this query didn’t provide anything new about genre popularity, it did suggest that the 7th generation was the most successful generation financially. The 7th generation was one of the longest, going from 2005 to 2012. It also contained some of the best selling consoles of all time, consisting of the Nintendo Wii, PlayStation 3, Xbox 360 Nintendo DS, and Playstation Portable.
+
+\subsubsection{Analysis 7th Generation Console Sales}
+I wanted to take a deeper look at 7th generation game sales, so I used an SQL query to compare the same 5 genres across the consoles of this generation.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/queries/genre_sales_by_console_gen_7.sql}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/genre_sales_by_console_gen_7.png}
+    \caption{Comparison of North American sales (left) and Japan sales (right) by console during the 7th generation}
+    \label{fig:er-diagram}
+\end{figure}
+
+The data reinforces the popularity of shooters and sports games in North America, and the popularity of role-playing games in Japan. It also shows that while sports games generally did well everywhere, shooter games sold best on Xbox 360. Shooters did well on PlayStation, but poorly on Nintendo consoles. This is backed up by a query from earlier on Call of Duty, a shooter series. Call of Duty sold best on Xbox and sold poorly on Nintendo, which is in line with 7th generation console sales.
+
+In Japan, the sales number are quite different. While the Wii wasn’t popular with shooters in North America, it was the best selling console for shooters in Japan. It also indicates that the Nintendo DS and Playstation Portable, two handheld consoles, were the most popular consoles in Japan, differing from North American sales.
+
+\subsubsection{Most Popular Consoles by Generation and Region}
+I wanted to finish this project by looking into is overall console sales by generation. As the previous graphs show, different genres perform better on different consoles, so analyzing consoles across generations can indicate larger trends in consumer preferences.
+
+Using a view that pulls console sales into a single table, I ran a query that groups the sales data by generation. It also returns the highest selling console of each generation. Unlike the games dataset, the consoles dataset has data going into the current generation, providing a more complete view of sales.
+
+\inputminted[fontsize=\small, breaklines, linenos]{sql}{code/queries/best_selling_console_by_gen.sql}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/console_sales_by_gen.png}
+    \caption{Total console sales by generation}
+    \label{fig:er-diagram}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/best_selling_console_by_gen.png}
+    \caption{Total console sales by generation, plus best selling console from each generation}
+    \label{fig:er-diagram}
+\end{figure}
+
+Once again, the data shows that the 7th generation was the most popular. It also shows that the vast majority of gaming sales come from North America. While Gaming sales in Japan seems to be stable, sales are growing in Europe and in other parts of the world.
+
+\subsubsection{Console Manufacturer Popularity Over Time}
+As trends and preferences in gaming changes over time, so does the success of consoles and their developers. The final query I looked at compares the console sales across generations, but groups them by the four major developers: Sega, Microsoft, Sony, and Nintendo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/na_jp_console_sales_by_gen.png}
+    \caption{Comparison of total console sales in North America (left) and Japan  (right) by console generation}
+    \label{fig:er-diagram}
+\end{figure}
+
+There are interesting similarities and differences between North America and Japan. Nintendo and Sony both trend consistently across both regions, although they sell better in North America. Sega started off selling well in North America before a sharp decline in sales, but never did well in Japan. Microsoft has been growing in North America, but they perform poorly in Japan.

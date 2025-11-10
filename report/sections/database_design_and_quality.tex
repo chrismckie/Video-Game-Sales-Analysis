@@ -1,0 +1,47 @@
+\subsection{Initial Schemas}
+\subsubsection{Console Data}
+The schema for the \textit{console\_data} dataset is as follows:
+
+\input{schemas/console_data_schema.tex}
+
+The prime attributes of this relation are \textit{console\_id} and \textit{console\_name}, and both of these attributes functionally determine all the other attributes in this relation, making them superkeys. Because each of these attributes are the only determinants, the relation must be in 3NF and BCNF. In addition, there are no multi-valued dependencies, so it is also in 4NF.
+
+\subsubsection{VGSales}
+The relation \textit{vgsales} dataset is as follows:
+
+\input{schemas/vgsales_schema.tex}
+
+The functional dependencies for \textit{vgsales}:
+
+\input{schemas/vgsales_fd.tex}
+
+This means that the superkey is \textit{(name, console)}, and the prime attributes are \textit{name} and \textit{console}.
+
+\subsection{Normalization}
+\subsubsection{Decomposing VGSales}
+Looking at the functional dependencies of \textit{vgsales}, the FD \textit{name}$\to$\textit{(genre, developer)} is a 3NF
+violation because name is not a superkey, and both genre and developer are not prime attributes.
+
+This means that \textit{vgsales} needs to be normalized by decomposing \textit{name}$\to$\textit{(genre, developer)} into:
+
+\input{schemas/games_normalized.tex}
+
+The rest of \textit{vgsales} can be decomposed into another relation:
+
+\input{schemas/game_sales_normalized.tex}
+
+The \textit{games} relation takes the functional dependency \textit{name}$\to$\textit{(genre, developer)}. Because \textit{name} is now a superkey, the \textit{games} relation is in both 3NF and BCNF.
+
+\textit{game\_sales} has the following functional dependency:
+
+\input{schemas/game_sales_fd.tex}
+
+Like before, \textit{(name, console)} is a superkey, so \textit{game\_sales} is also in 3NF and BCNF. Neither the
+\textit{games} or \textit{game\_sales} relations contain multi-valued dependencies, so both relations are in 4NF.
+
+\subsubsection{Normalized Relations}
+This gives us a total of 3 relations to work with: \textit{consoles}, \textit{games}, and \textit{game\_sales}, which are all normalized to 4NF.
+
+\input{schemas/normalized_4NF.tex}
+
+\vspace{0.5em}
